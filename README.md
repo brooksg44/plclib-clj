@@ -14,6 +14,7 @@ plcLib for Clojure provides PLC-style programming constructs in idiomatic Clojur
 
 ## Features
 
+- **Visual Ladder Logic Editor**: GUI application for drawing ladder diagrams (NEW!)
 - **Basic I/O Operations**: Read inputs, write outputs, with support for inverted logic
 - **Boolean Logic**: AND, OR, XOR, NOT operations with scan value chaining
 - **Timers**: On-delay, off-delay, pulse, and cycle timers
@@ -23,6 +24,7 @@ plcLib for Clojure provides PLC-style programming constructs in idiomatic Clojur
 - **Pulse Detection**: Rising and falling edge detection
 - **Latches**: Set-reset latches for memory retention
 - **Comparisons**: Greater-than and less-than comparisons
+- **Code Generation**: Export ladder diagrams to executable Clojure code
 
 ## Installation
 
@@ -39,6 +41,22 @@ Or using deps.edn:
 ```
 
 ## Quick Start
+
+### GUI Ladder Logic Editor
+
+The easiest way to get started is with the visual ladder logic editor:
+
+```bash
+# Run the GUI editor
+lein run -m plclib-clj.gui.core
+
+# Or use the launcher script
+./run_gui.sh
+```
+
+See [GUI_README.md](GUI_README.md) for complete documentation on using the ladder logic editor.
+
+### Programmatic API
 
 ```clojure
 (require '[plclib-clj.core :as plc])
@@ -423,11 +441,22 @@ plclib-clj/
 │   └── plclib_clj/
 │       ├── core.clj        # Core I/O and logic functions
 │       ├── timers.clj      # Timer implementations
-│       └── components.clj  # Counter, Shift, Stack, Pulse
+│       ├── components.clj  # Counter, Shift, Stack, Pulse
+│       └── gui/            # Ladder logic editor GUI
+│           ├── core.clj          # Main application
+│           ├── canvas.clj        # Drawing canvas
+│           ├── elements.clj      # Element rendering
+│           ├── toolbar.clj       # Element toolbar
+│           ├── properties.clj    # Properties panel
+│           ├── codegen.clj       # Code generation
+│           └── state.clj         # Application state
 ├── examples/
 │   ├── logic_example.clj
-│   └── counter_example.clj
-└── README.md
+│   ├── counter_example.clj
+│   └── example_ladder.edn  # Example ladder diagram
+├── README.md
+├── GUI_README.md           # GUI documentation
+└── run_gui.sh              # GUI launcher script
 ```
 
 ## Testing
